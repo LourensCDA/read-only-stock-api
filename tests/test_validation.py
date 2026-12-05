@@ -47,6 +47,7 @@ def test_unknown_category(client, category):
         ("/items/STK-0001?fields=supplier_note", "fields"),
         ("/low-stock?category=timber", "category"),
         ("/health?verbose=1", "verbose"),
+        ("/openapi.json?fields=cost_price_cents", "fields"),
     ],
 )
 def test_unknown_query_parameters_are_refused(client, path, name):

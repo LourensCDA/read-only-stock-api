@@ -88,6 +88,9 @@ def create_app(db_path: Path | str) -> FastAPI:
         version="0.1.0",
         docs_url=None,
         redoc_url=None,
+        # FastAPI's built-in contract route accepts any query parameter and HEAD; it is replaced
+        # below by a plain GET route with the same rules as the others.
+        openapi_url=None,
     )
     # Tests use this to prove that the service's own connection cannot write.
     app.state.open_connection = lambda: db.connect_read_only(db_path)
@@ -144,5 +147,9 @@ def create_app(db_path: Path | str) -> FastAPI:
     @app.get("/low-stock", response_model=LowStockList)
     def list_low_stock(conn: Conn, _: Annotated[NoQuery, Query()]) -> dict:
         return {"items": queries.low_stock(conn)}
+
+    @app.get("/openapi.json", include_in_schema=False)
+    def openapi_contract(_: Annotated[NoQuery, Query()]) -> dict:
+        return app.openapi()
 
     return app

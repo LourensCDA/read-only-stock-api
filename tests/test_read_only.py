@@ -42,14 +42,15 @@ def test_write_through_the_services_own_connection_fails(app, db_path, sql):
     assert file_digest(db_path) == before
 
 
-@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE"])
-@pytest.mark.parametrize("path", ["/items", "/items/STK-0001", "/low-stock", "/health"])
+@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
+@pytest.mark.parametrize("path", ["/items", "/items/STK-0001", "/low-stock", "/health", "/openapi.json"])
 def test_other_methods_are_refused(client, db_path, method, path):
     before = file_digest(db_path)
     response = client.request(method, path, json={"quantity": 999})
     assert response.status_code == 405
     assert response.headers["allow"] == "GET"
-    assert response.json() == {"detail": "Method Not Allowed"}
+    if method != "HEAD":
+        assert response.json() == {"detail": "Method Not Allowed"}
     assert file_digest(db_path) == before
 
 
