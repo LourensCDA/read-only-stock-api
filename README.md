@@ -95,4 +95,4 @@ Paging uses the item code as a cursor (`after=STK-0020`) instead of a page numbe
 
 It has no write access, user accounts, API keys, sorting other than by code, or name search. It is meant to run on your own computer over plain HTTP; it is not set up to be put on the internet (no HTTPS, no rate limit).
 
-All data in this repository is made up: the workshop, the stock, the prices and the supplier notes. Licence: not chosen yet. The dependencies are installed separately and not included here: FastAPI (MIT) and Uvicorn (BSD).
+All data in this repository is made up: the workshop, the stock, the prices and the supplier notes. Licence: [MIT](LICENSE). The dependencies are installed separately and not included here: FastAPI (MIT) and Uvicorn (BSD).
