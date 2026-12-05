@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "read-only-stock-api"
+version = "0.1.0"
+description = "Look up stock at a made-up community workshop through an API that cannot change anything."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+# Starlette's test client uses httpx2 when present and falls back to httpx on older releases.
+dev = ["pytest>=8", "httpx>=0.27", "httpx2>=2", "ruff>=0.6"]
+
+[project.scripts]
+stockapi = "stock_api.cli:main"
+
+[tool.setuptools.package-data]
+stock_api = ["*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

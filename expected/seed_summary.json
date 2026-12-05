@@ -1,0 +1,47 @@
+{
+  "items": 23,
+  "categories": {
+    "electrical": 5,
+    "finishing": 5,
+    "fixings": 5,
+    "safety": 4,
+    "timber": 4
+  },
+  "low_stock_order": [
+    "STK-0008",
+    "STK-0010",
+    "STK-0002",
+    "STK-0004",
+    "STK-0013",
+    "STK-0018",
+    "STK-0021",
+    "STK-0006"
+  ],
+  "pages_at_limit_10": [
+    [
+      "STK-0001",
+      "STK-0010"
+    ],
+    [
+      "STK-0011",
+      "STK-0020"
+    ],
+    [
+      "STK-0021",
+      "STK-0023"
+    ]
+  ],
+  "public_fields": [
+    "code",
+    "name",
+    "category",
+    "unit",
+    "quantity",
+    "reorder_level",
+    "low_stock"
+  ],
+  "hidden_fields": [
+    "cost_price_cents",
+    "supplier_note"
+  ]
+}
